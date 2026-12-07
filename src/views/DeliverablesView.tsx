@@ -46,7 +46,7 @@ export const DeliverablesView: React.FC<DeliverablesViewProps> = ({
       <div className="flex items-center justify-between pb-4 border-b border-slate-300 shrink-0">
         <div>
           <h2 className="text-base font-bold text-slate-900 tracking-tight flex items-center space-x-2">
-            <CheckSquare className="w-4 h-4 text-blue-700" />
+            <CheckSquare className="w-4 h-4 text-slate-800" />
             <span>Turnaround & Maintenance Deliverables</span>
           </h2>
           <p className="text-xs text-slate-600 mt-0.5">
@@ -64,7 +64,7 @@ export const DeliverablesView: React.FC<DeliverablesViewProps> = ({
           </button>
           <button
             onClick={onCreateNew}
-            className="px-3.5 py-1.5 bg-blue-700 hover:bg-blue-800 text-white rounded text-xs font-bold tracking-wide transition-colors cursor-pointer flex items-center space-x-1.5 border border-blue-900"
+            className="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded text-xs font-bold tracking-wide transition-colors cursor-pointer flex items-center space-x-1.5 border border-slate-950 shadow-xs"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Draft Deliverable</span>
@@ -80,8 +80,8 @@ export const DeliverablesView: React.FC<DeliverablesViewProps> = ({
             onClick={() => setFilter(status)}
             className={`px-3 py-1.5 rounded text-xs transition-colors cursor-pointer border ${
               filter === status
-                ? 'bg-blue-700 text-white font-bold border-blue-900'
-                : 'bg-slate-200 text-slate-800 hover:bg-slate-300 border-slate-300 font-semibold'
+                ? 'bg-slate-900 text-white font-bold border-slate-950'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border-slate-300 font-semibold'
             }`}
           >
             {status === 'ALL'
@@ -100,7 +100,7 @@ export const DeliverablesView: React.FC<DeliverablesViewProps> = ({
       {/* Deliverables List */}
       <div className="flex-1 overflow-y-auto mt-4 space-y-3">
         {filtered.length === 0 ? (
-          <div className="p-12 text-center text-slate-500 text-xs border border-slate-300 rounded font-semibold bg-slate-50">
+          <div className="p-12 text-center text-slate-500 text-xs border border-slate-300 rounded font-semibold bg-white">
             No deliverables found in this category. Click "Draft Deliverable" or create one from a Chat answer.
           </div>
         ) : (
@@ -108,26 +108,26 @@ export const DeliverablesView: React.FC<DeliverablesViewProps> = ({
             <div
               key={del.deliverable_id}
               onClick={() => onOpenDeliverable(del)}
-              className="p-4 bg-white border border-slate-300 hover:border-blue-600 hover:bg-slate-50 rounded-lg cursor-pointer transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs group"
+              className="p-4 bg-white border border-slate-300 hover:border-slate-800 rounded cursor-pointer transition-all flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs group"
             >
               <div className="space-y-1.5 max-w-2xl">
                 <div className="flex items-center space-x-2">
-                  <span className="font-bold text-slate-900 text-sm group-hover:text-blue-700 transition-colors">
+                  <span className="font-bold text-slate-900 text-sm group-hover:text-slate-950 transition-colors">
                     {del.title}
                   </span>
                   <span className="text-xs font-bold px-2 py-0.5 rounded bg-slate-200 border border-slate-300 text-slate-800">
                     {del.type}
                   </span>
                 </div>
-                <p className="text-slate-700 text-xs leading-relaxed line-clamp-2">{del.content}</p>
-                <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600 font-sans font-medium">
-                  <span className="font-bold text-slate-800">ID: {del.deliverable_id}</span>
+                <p className="text-slate-600 text-xs leading-relaxed line-clamp-2">{del.content}</p>
+                <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500 font-sans font-medium">
+                  <span className="font-bold text-slate-700">ID: {del.deliverable_id}</span>
                   <span>•</span>
                   <span>Created: {new Date(del.created_at).toLocaleDateString()}</span>
                   {del.approval && (
                     <>
                       <span>•</span>
-                      <span className="text-slate-900 font-bold flex items-center space-x-1">
+                      <span className="text-emerald-700 font-bold flex items-center space-x-1">
                         <UserCheck className="w-3.5 h-3.5 text-emerald-700" />
                         <span>Signed by: {del.approval.reviewer_id}</span>
                       </span>
@@ -161,4 +161,3 @@ export const DeliverablesView: React.FC<DeliverablesViewProps> = ({
     </div>
   );
 };
-

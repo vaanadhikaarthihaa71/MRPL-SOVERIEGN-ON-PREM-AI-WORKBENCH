@@ -135,7 +135,7 @@ export const AuditLogsView: React.FC = () => {
       </div>
 
       {/* Audit Events Table */}
-      <div className="flex-1 overflow-y-auto mt-4 border border-slate-300 rounded-lg">
+      <div className="flex-1 overflow-y-auto mt-4 border border-slate-300 rounded">
         <table className="w-full text-left border-collapse text-xs">
           <thead>
             <tr className="bg-slate-200 text-slate-800 border-b border-slate-300 font-bold">
@@ -170,11 +170,7 @@ export const AuditLogsView: React.FC = () => {
                     {event.model || 'Local Search'}
                   </td>
                   <td className="p-3">
-                    <span
-                      className={`px-2 py-0.5 rounded text-xs font-bold border ${getStatusBadge(
-                        event.status
-                      )}`}
-                    >
+                    <span className={`px-2 py-0.5 rounded text-xs font-bold border ${getStatusBadge(event.status)}`}>
                       {event.status}
                     </span>
                   </td>
@@ -206,7 +202,7 @@ export const AuditLogsView: React.FC = () => {
               </div>
               <button
                 onClick={() => setSelectedEvent(null)}
-                className="p-1 rounded text-slate-300 hover:text-white cursor-pointer"
+                className="p-1 rounded text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -228,4 +224,3 @@ export const AuditLogsView: React.FC = () => {
     </div>
   );
 };
-

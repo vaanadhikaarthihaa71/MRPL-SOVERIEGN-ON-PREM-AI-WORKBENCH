@@ -18,7 +18,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header
       id="app-header"
-      className="h-14 border-b border-[#D9DEE3] flex items-center justify-between px-4 sm:px-6 bg-[#1F2933] text-white shrink-0 select-none"
+      className="h-14 border-b border-slate-800 flex items-center justify-between px-4 sm:px-6 bg-slate-900 text-white shrink-0 select-none"
     >
       {/* Left branding & 3-Dots Menu Trigger */}
       <div className="flex items-center space-x-3">
@@ -30,8 +30,8 @@ export const Header: React.FC<HeaderProps> = ({
           title="Toggle Main Modules & New Session"
           className={`p-2 rounded-md border transition-colors cursor-pointer flex items-center justify-center ${
             isSidebarOpen
-              ? 'bg-[#245A7A] text-white border-[#245A7A]'
-              : 'bg-[#1F2933] hover:bg-[#245A7A] text-white border-[#526777]'
+              ? 'bg-slate-800 text-white border-slate-600'
+              : 'bg-slate-900 hover:bg-slate-800 text-slate-200 border-slate-700'
           }`}
         >
           <MoreVertical className="w-4 h-4" />
@@ -46,5 +46,3 @@ export const Header: React.FC<HeaderProps> = ({
     </header>
   );
 };
-
-

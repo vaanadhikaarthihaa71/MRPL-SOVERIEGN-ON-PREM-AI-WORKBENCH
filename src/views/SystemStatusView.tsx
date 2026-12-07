@@ -164,7 +164,7 @@ export const SystemStatusView: React.FC<SystemStatusViewProps> = ({
           </button>
           <button
             onClick={() => setEditingConfig(!editingConfig)}
-            className="px-3.5 py-1.5 bg-blue-700 hover:bg-blue-800 text-white rounded text-xs font-bold transition-colors cursor-pointer flex items-center space-x-1 border border-blue-900"
+            className="px-3.5 py-1.5 bg-blue-700 hover:bg-blue-800 text-white rounded text-xs font-bold transition-colors cursor-pointer flex items-center space-x-1 border border-blue-900 shadow-xs"
           >
             <Sliders className="w-3.5 h-3.5" />
             <span>{editingConfig ? 'Hide Adapter Config' : 'Configure Local LLM'}</span>
@@ -197,7 +197,7 @@ export const SystemStatusView: React.FC<SystemStatusViewProps> = ({
               >
                 <option value="ollama">Ollama (Default: port 11434)</option>
                 <option value="vllm">vLLM OpenAI-Compatible (port 8000)</option>
-                <option value="demo">Demo Mode (Synthetic Deterministic)</option>
+                <option value="demo">Embedded Deterministic Demo</option>
               </select>
             </div>
 
@@ -243,8 +243,8 @@ export const SystemStatusView: React.FC<SystemStatusViewProps> = ({
         </div>
       )}
 
-      {/* Component Grid */}
-      <div className="flex-1 overflow-y-auto mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pr-1">
+      {/* Grid of Components */}
+      <div className="flex-1 overflow-y-auto mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
         {componentList.map((comp, idx) => {
           const Icon = comp.icon;
           return (
@@ -260,7 +260,7 @@ export const SystemStatusView: React.FC<SystemStatusViewProps> = ({
                   </span>
                   <span
                     className={`px-2 py-0.5 rounded text-xs font-bold border ${getStatusBadge(
-                      comp.status as ComponentHealth
+                      comp.status
                     )}`}
                   >
                     {comp.status}

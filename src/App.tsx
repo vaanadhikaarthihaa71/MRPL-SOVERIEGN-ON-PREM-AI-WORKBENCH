@@ -131,25 +131,10 @@ export default function App() {
     setShowCreateDeliverableModal(true);
   };
 
-  const handleApprove = async (id: string, reviewerId: string, comments: string) => {
-    const updated = await apiClient.approveDeliverable(id, reviewerId, comments);
-    setDeliverables((prev) => prev.map((d) => (d.deliverable_id === id ? updated : d)));
-  };
-
-  const handleReject = async (id: string, reviewerId: string, comments: string) => {
-    const updated = await apiClient.rejectDeliverable(id, reviewerId, comments);
-    setDeliverables((prev) => prev.map((d) => (d.deliverable_id === id ? updated : d)));
-  };
-
-  const handleRequestRevision = async (id: string, reviewerId: string, comments: string) => {
-    const updated = await apiClient.requestDeliverableRevision(id, reviewerId, comments);
-    setDeliverables((prev) => prev.map((d) => (d.deliverable_id === id ? updated : d)));
-  };
-
   const pendingCount = deliverables.filter((d) => d.status === 'PENDING_APPROVAL').length;
 
   return (
-    <div className="flex flex-col h-screen w-screen bg-[#F4F5F7] font-sans text-[#1F2933] select-text overflow-hidden">
+    <div className="flex flex-col h-screen w-screen bg-white font-sans text-slate-900 select-text overflow-hidden">
       {/* Top Navigation */}
       <Header
         systemStatus={systemStatus}
@@ -165,7 +150,7 @@ export default function App() {
           <>
             {/* Backdrop overlay */}
             <div
-              className="fixed inset-0 bg-[#1F2933]/40 z-20 transition-opacity backdrop-blur-2xs"
+              className="fixed inset-0 bg-slate-900/40 z-20 transition-opacity backdrop-blur-2xs"
               onClick={() => setIsSidebarOpen(false)}
             />
             {/* Sidebar drawer container */}
@@ -183,7 +168,7 @@ export default function App() {
         )}
 
         {/* View Switcher Container (Front page / Chat view displays first) */}
-        <main className="flex-1 flex flex-col h-full overflow-hidden bg-[#F4F5F7]">
+        <main className="flex-1 flex flex-col h-full overflow-hidden bg-slate-50">
           {currentView === 'chat' && (
             <ChatView
               messages={messages}
@@ -243,21 +228,20 @@ export default function App() {
       <DeliverableModal
         deliverable={activeDeliverable}
         onClose={() => setActiveDeliverable(null)}
-        onApprove={handleApprove}
-        onReject={handleReject}
-        onRequestRevision={handleRequestRevision}
+        onRefresh={loadAllData}
       />
 
-      <CreateDeliverableModal
-        isOpen={showCreateDeliverableModal}
-        onClose={() => setShowCreateDeliverableModal(false)}
-        initialContent={createDelivContent}
-        initialEvidenceIds={createDelivEvIds}
-        onCreated={(newDel) => {
-          setDeliverables((prev) => [newDel, ...prev]);
-          setCurrentView('deliverables');
-        }}
-      />
+      {showCreateDeliverableModal && (
+        <CreateDeliverableModal
+          onClose={() => setShowCreateDeliverableModal(false)}
+          initialContent={createDelivContent}
+          initialEvidenceIds={createDelivEvIds}
+          onCreated={() => {
+            loadAllData();
+            setCurrentView('deliverables');
+          }}
+        />
+      )}
 
       {showSecurityModal && (
         <SecurityStatusBanner

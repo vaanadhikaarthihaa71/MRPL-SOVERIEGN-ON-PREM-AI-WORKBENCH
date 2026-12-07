@@ -31,7 +31,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       id: 'deliverables' as NavView,
       label: 'Deliverables',
       badge: pendingDeliverablesCount > 0 ? `${pendingDeliverablesCount} pending` : undefined,
-      badgeColor: 'bg-[#B7791F]/20 text-amber-200 border border-[#B7791F]/40',
+      badgeColor: 'bg-amber-100 text-amber-900 border border-amber-300',
     },
     { id: 'audit' as NavView, label: 'Audit Logs' },
   ];
@@ -39,17 +39,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
   return (
     <aside
       id="app-sidebar"
-      className="w-64 border-r border-[#D9DEE3]/20 flex flex-col bg-[#1F2933] text-white shrink-0 select-none h-full z-30"
+      className="w-64 border-r border-slate-300 flex flex-col bg-slate-100 text-slate-800 shrink-0 select-none h-full z-30"
     >
       {/* Top Header of Sidebar */}
-      <div className="p-3.5 border-b border-white/10 flex items-center justify-between bg-[#1F2933]">
-        <span className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+      <div className="p-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-200">
+        <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
           Workspace Navigation
         </span>
         {onClose && (
           <button
             onClick={onClose}
-            className="p-1 rounded text-slate-400 hover:text-white hover:bg-[#245A7A] transition-colors cursor-pointer"
+            className="p-1 rounded text-slate-500 hover:text-slate-900 hover:bg-slate-300 transition-colors cursor-pointer"
             title="Close sidebar"
           >
             <X className="w-4 h-4" />
@@ -57,21 +57,21 @@ export const Sidebar: React.FC<SidebarProps> = ({
         )}
       </div>
 
-      <nav className="flex-1 p-3 space-y-1 overflow-y-auto bg-[#1F2933]">
+      <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
         {/* New Session Button */}
         <button
           id="btn-new-session"
           onClick={() => {
             onNewSession();
           }}
-          className="w-full flex items-center justify-center px-3 py-2 text-sm font-bold text-white bg-[#245A7A] hover:bg-[#1b445c] rounded mb-4 transition-colors cursor-pointer border border-[#526777]"
+          className="w-full flex items-center justify-center px-3 py-2 text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 rounded mb-4 transition-colors cursor-pointer border border-slate-950 shadow-xs"
         >
           <span className="mr-2 font-bold text-base leading-none">+</span>
           <span>New Session</span>
         </button>
 
         {/* Navigation list */}
-        <div className="text-xs uppercase font-bold text-[#526777] px-3 py-1.5 tracking-wider">
+        <div className="text-xs uppercase font-bold text-slate-500 px-3 py-1.5 tracking-wider">
           Main Modules
         </div>
         {navItems.map((item) => {
@@ -85,15 +85,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
               }}
               className={`w-full flex items-center justify-between px-3 py-2 text-sm font-medium rounded transition-colors cursor-pointer ${
                 isActive
-                  ? 'bg-[#245A7A] text-white font-semibold shadow-xs'
-                  : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                  ? 'bg-slate-900 text-white font-semibold shadow-xs'
+                  : 'text-slate-700 hover:bg-slate-200 hover:text-slate-900'
               }`}
             >
               <span className="truncate">{item.label}</span>
               {item.badge && (
                 <span
                   className={`text-xs px-2 py-0.5 rounded font-bold ${
-                    item.badgeColor || (isActive ? 'bg-[#1b445c] text-white' : 'bg-[#526777]/30 text-slate-300')
+                    item.badgeColor || (isActive ? 'bg-slate-800 text-white' : 'bg-slate-200 text-slate-700')
                   }`}
                 >
                   {item.badge}
@@ -106,5 +106,3 @@ export const Sidebar: React.FC<SidebarProps> = ({
     </aside>
   );
 };
-
-

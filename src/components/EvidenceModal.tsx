@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, FileText, CheckCircle, AlertTriangle, Hash, ExternalLink, Shield } from 'lucide-react';
+import { X, Shield, FileText, CheckCircle2, AlertTriangle, ExternalLink } from 'lucide-react';
 import { EvidenceRecord } from '../types';
 
 interface EvidenceModalProps {
@@ -40,21 +40,18 @@ export const EvidenceModal: React.FC<EvidenceModalProps> = ({ evidence, onClose 
                 <span className="truncate">{evidence.document_name}</span>
               </div>
             </div>
-
             <div>
               <span className="text-xs text-slate-700 uppercase font-bold">Page / Section</span>
               <div className="font-bold text-slate-900 mt-0.5">
                 Page {evidence.page} • Local Chunk {evidence.chunk_id}
               </div>
             </div>
-
             <div>
               <span className="text-xs text-slate-700 uppercase font-bold">Retrieval Score (Hybrid Cosine)</span>
               <div className="font-bold text-slate-900 mt-0.5">
                 {(evidence.retrieval_score * 100).toFixed(1)}% Match
               </div>
             </div>
-
             <div>
               <span className="text-xs text-slate-700 uppercase font-bold">Verification Classification</span>
               <div className="mt-0.5">
@@ -103,7 +100,7 @@ export const EvidenceModal: React.FC<EvidenceModalProps> = ({ evidence, onClose 
         <div className="px-5 py-3 bg-slate-100 border-t border-slate-300 flex justify-end">
           <button
             onClick={onClose}
-            className="px-4 py-1.5 bg-blue-700 text-white rounded text-xs font-bold hover:bg-blue-800 transition-colors cursor-pointer border border-blue-900"
+            className="px-4 py-1.5 bg-slate-900 text-white rounded text-xs font-bold hover:bg-slate-800 transition-colors cursor-pointer border border-slate-950"
           >
             Close Inspector
           </button>

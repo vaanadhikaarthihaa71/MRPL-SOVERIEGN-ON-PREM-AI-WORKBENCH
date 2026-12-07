@@ -58,7 +58,7 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({
       <div className="flex items-center justify-between pb-4 border-b border-slate-300 shrink-0">
         <div>
           <h2 className="text-base font-bold text-slate-900 tracking-tight flex items-center space-x-2">
-            <Search className="w-4 h-4 text-blue-700" />
+            <Search className="w-4 h-4 text-slate-800" />
             <span>Document Citations & Source Evidence</span>
           </h2>
           <p className="text-xs text-slate-600 mt-0.5">
@@ -68,10 +68,10 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({
       </div>
 
       {/* Claim Verification Sandbox */}
-      <div className="mt-4 p-4 rounded-lg border border-slate-300 bg-slate-100 space-y-3 shrink-0">
+      <div className="mt-4 p-4 rounded border border-slate-300 bg-slate-100 space-y-3 shrink-0">
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold text-slate-900 flex items-center space-x-1.5">
-            <Shield className="w-3.5 h-3.5 text-blue-700" />
+            <Shield className="w-3.5 h-3.5 text-slate-800" />
             <span>Verify Technical Claim Against Source Documents</span>
           </span>
           <span className="text-xs text-slate-600 font-semibold">
@@ -85,12 +85,12 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({
             value={claimInput}
             onChange={(e) => setClaimInput(e.target.value)}
             placeholder="Type any engineering statement (e.g. 'Tray 14 in CDU-II exhibited coke fouling')..."
-            className="flex-1 px-3 py-2 bg-white border border-slate-300 rounded text-xs text-slate-900 placeholder:text-slate-500 focus:outline-hidden focus:border-blue-700 focus:ring-1 focus:ring-blue-700"
+            className="flex-1 px-3 py-2 bg-white border border-slate-300 rounded text-xs text-slate-900 placeholder:text-slate-500 focus:outline-hidden focus:border-slate-900 focus:ring-1 focus:ring-slate-900"
           />
           <button
             type="submit"
             disabled={!claimInput.trim() || verifying}
-            className="px-4 py-2 bg-blue-700 hover:bg-blue-800 disabled:bg-slate-300 text-white rounded text-xs font-bold transition-colors cursor-pointer border border-blue-900"
+            className="px-4 py-2 bg-slate-900 hover:bg-slate-800 disabled:bg-slate-300 text-white rounded text-xs font-bold transition-colors cursor-pointer border border-slate-950"
           >
             {verifying ? 'Verifying...' : 'Check Claim'}
           </button>
@@ -116,7 +116,7 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({
                   {verificationResult.epistemic_category}
                 </span>
               </span>
-              <span className="text-slate-700 font-medium">
+              <span className="text-slate-600 font-medium">
                 Confidence: <strong className="text-slate-900">{(verificationResult.confidence * 100).toFixed(0)}%</strong>
               </span>
             </div>
@@ -134,7 +134,7 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Filter citations by keyword or document title..."
-          className="w-80 px-3 py-1.5 bg-slate-100 border border-slate-300 rounded text-xs text-slate-900 placeholder:text-slate-500 focus:outline-hidden focus:bg-white focus:border-blue-700"
+          className="w-80 px-3 py-1.5 bg-slate-100 border border-slate-300 rounded text-xs text-slate-900 placeholder:text-slate-500 focus:outline-hidden focus:bg-white focus:border-slate-900"
         />
         <span className="text-xs text-slate-600 font-semibold">
           Showing {filteredEvidence.length} source citations
@@ -147,12 +147,12 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({
           <div
             key={ev.evidence_id}
             onClick={() => onSelectEvidence(ev)}
-            className="p-3.5 bg-white border border-slate-300 hover:border-blue-600 hover:bg-slate-50 rounded-lg cursor-pointer transition-all flex flex-col justify-between text-xs group"
+            className="p-3.5 bg-white border border-slate-300 hover:border-slate-800 rounded cursor-pointer transition-all flex flex-col justify-between text-xs group"
           >
             <div>
               <div className="flex items-center justify-between pb-2 border-b border-slate-200 mb-2">
-                <span className="font-bold text-slate-900 group-hover:text-blue-700 transition-colors flex items-center space-x-1">
-                  <FileText className="w-3.5 h-3.5 text-blue-700" />
+                <span className="font-bold text-slate-900 group-hover:text-slate-950 transition-colors flex items-center space-x-1">
+                  <FileText className="w-3.5 h-3.5 text-slate-700" />
                   <span>[{ev.evidence_id}]</span>
                 </span>
                 <div className="flex items-center space-x-1.5">
@@ -161,22 +161,22 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({
                       ev.verification_status
                     )}`}
                   >
-                    {ev.verification_status === 'SUPPORTED' ? 'Verified' : 'Review'}
+                    {ev.verification_status}
                   </span>
-                  <span className="text-xs text-slate-600 font-medium">Page {ev.page}</span>
                 </div>
               </div>
 
-              <div className="text-xs font-bold text-slate-700 mb-1.5 truncate">{ev.document_name}</div>
-              <p className="text-slate-900 text-xs leading-relaxed line-clamp-3 italic bg-slate-100 p-2 rounded border border-slate-200">
+              <p className="text-slate-700 text-xs leading-relaxed line-clamp-3 mb-2 font-medium">
                 "{ev.text}"
               </p>
             </div>
 
-            <div className="mt-2.5 pt-2 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600">
-              <span className="font-medium">Section {ev.section || 'General'}</span>
-              <span className="text-blue-700 font-bold flex items-center space-x-1 group-hover:underline">
-                <span>View Full Context</span>
+            <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600 font-sans">
+              <span className="truncate max-w-[200px] font-semibold text-slate-900">
+                {ev.document_name}
+              </span>
+              <span className="font-semibold text-slate-900 group-hover:underline flex items-center space-x-1">
+                <span>Inspect</span>
                 <ArrowRight className="w-3 h-3" />
               </span>
             </div>
@@ -186,4 +186,3 @@ export const EvidenceView: React.FC<EvidenceViewProps> = ({
     </div>
   );
 };
-

@@ -96,13 +96,13 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
   return (
     <div className="flex-1 flex flex-col h-full bg-white overflow-hidden p-6">
       {/* View Header */}
-      <div className="flex items-center justify-between pb-4 border-b border-slate-200 shrink-0">
+      <div className="flex items-center justify-between pb-4 border-b border-slate-300 shrink-0">
         <div>
           <h2 className="text-base font-bold text-slate-900 tracking-tight flex items-center space-x-2">
-            <FileText className="w-4 h-4 text-blue-700" />
+            <FileText className="w-4 h-4 text-slate-800" />
             <span>Refinery Inspection Reports & Documents</span>
           </h2>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-slate-600 mt-0.5">
             Uploaded plant manuals, turnaround logs, and inspection sheets stored locally.
           </p>
         </div>
@@ -110,7 +110,7 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
         <div className="flex items-center space-x-2">
           <button
             onClick={onRefresh}
-            className="px-3 py-1.5 border border-slate-300 rounded-md text-xs font-medium text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer flex items-center space-x-1 shadow-2xs"
+            className="px-3 py-1.5 border border-slate-300 rounded text-xs font-semibold text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer flex items-center space-x-1"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Refresh</span>
@@ -127,7 +127,7 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
           <button
             onClick={() => fileInputRef.current?.click()}
             disabled={uploading}
-            className="px-3.5 py-1.5 bg-blue-700 hover:bg-blue-800 text-white rounded-md text-xs font-semibold transition-colors cursor-pointer flex items-center space-x-1.5 shadow-2xs disabled:opacity-50"
+            className="px-3.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded text-xs font-bold transition-colors cursor-pointer flex items-center space-x-1.5 border border-slate-950 shadow-xs disabled:opacity-50"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>{uploading ? 'Processing File...' : 'Upload Document'}</span>
@@ -137,22 +137,22 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
 
       {/* Notifications */}
       {uploadSuccess && (
-        <div className="mt-4 p-3 bg-green-50 border border-green-200 text-green-800 rounded-lg text-xs flex items-center space-x-2">
-          <CheckCircle2 className="w-4 h-4 shrink-0 text-green-600" />
+        <div className="mt-4 p-3 bg-emerald-100 border border-emerald-400 text-emerald-900 rounded text-xs flex items-center space-x-2 font-medium">
+          <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-700" />
           <span>{uploadSuccess}</span>
         </div>
       )}
 
       {uploadError && (
-        <div className="mt-4 p-3 bg-red-50 border border-red-200 text-red-800 rounded-lg text-xs flex items-center space-x-2">
-          <AlertCircle className="w-4 h-4 shrink-0 text-red-600" />
+        <div className="mt-4 p-3 bg-rose-100 border border-rose-400 text-rose-900 rounded text-xs flex items-center space-x-2 font-medium">
+          <AlertCircle className="w-4 h-4 shrink-0 text-rose-700" />
           <span>{uploadError}</span>
         </div>
       )}
 
       {/* Main Table / Grid Area */}
       <div className="flex-1 overflow-y-auto mt-4 space-y-4">
-        <div className="border border-slate-300 rounded-lg overflow-hidden bg-white">
+        <div className="border border-slate-300 rounded overflow-hidden bg-white">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="bg-slate-200 text-slate-800 border-b border-slate-300 font-bold">
@@ -177,7 +177,7 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
                 documents.map((doc) => (
                   <tr key={doc.document_id} className="hover:bg-slate-100 transition-colors">
                     <td className="p-3 font-bold text-slate-900 flex items-center space-x-2">
-                      <File className="w-4 h-4 text-blue-700 shrink-0" />
+                      <File className="w-4 h-4 text-slate-700 shrink-0" />
                       <span className="truncate max-w-xs">{doc.filename}</span>
                     </td>
                     <td className="p-3">
@@ -186,7 +186,7 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
                       </span>
                     </td>
                     <td className="p-3">
-                      <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-bold">
+                      <span className="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-400 text-xs font-bold">
                         {doc.processing_status}
                       </span>
                     </td>
@@ -195,13 +195,13 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
                         {doc.sha256_hash.substring(0, 16)}...
                       </span>
                     </td>
-                    <td className="p-3 text-slate-800 font-semibold">{doc.page_count}</td>
+                    <td className="p-3 text-slate-900 font-semibold">{doc.page_count}</td>
                     <td className="p-3">
                       <span
                         className={`px-2 py-0.5 rounded text-xs font-bold border ${
                           doc.ocr_used
-                            ? 'bg-blue-100 text-blue-900 border-blue-300'
-                            : 'bg-slate-200 text-slate-700 border-slate-300'
+                            ? 'bg-slate-200 text-slate-900 border-slate-400'
+                            : 'bg-slate-200 text-slate-800 border-slate-300'
                         }`}
                       >
                         {doc.ocr_used ? 'YES' : 'NO'}
@@ -213,7 +213,7 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
                     <td className="p-3 text-right">
                       <button
                         onClick={() => handleViewChunks(doc)}
-                        className="px-2.5 py-1 rounded bg-blue-700 hover:bg-blue-800 text-white border border-blue-900 text-xs font-bold transition-colors cursor-pointer inline-flex items-center space-x-1"
+                        className="px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 text-white border border-slate-950 text-xs font-bold transition-colors cursor-pointer inline-flex items-center space-x-1"
                       >
                         <Layers className="w-3.5 h-3.5 text-white" />
                         <span>Inspect Chunks</span>
@@ -228,17 +228,17 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
 
         {/* Chunk Inspector Panel */}
         {selectedDoc && (
-          <div className="border border-slate-300 rounded-lg p-4 bg-slate-100 space-y-3">
+          <div className="border border-slate-300 rounded p-4 bg-white space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-slate-300">
               <div className="flex items-center space-x-2">
-                <Layers className="w-4 h-4 text-blue-700" />
+                <Layers className="w-4 h-4 text-slate-800" />
                 <h3 className="text-xs font-bold text-slate-900">
-                  Indexed Vector Chunks for: <span className="text-blue-700">{selectedDoc.filename}</span> ({chunks.length} chunks)
+                  Indexed Vector Chunks for: <span className="text-slate-900 underline">{selectedDoc.filename}</span> ({chunks.length} chunks)
                 </h3>
               </div>
               <button
                 onClick={() => setSelectedDoc(null)}
-                className="text-xs font-bold text-slate-700 hover:text-slate-900 cursor-pointer bg-slate-200 hover:bg-slate-300 px-2 py-1 rounded border border-slate-400"
+                className="text-xs font-bold text-slate-700 hover:text-black cursor-pointer bg-slate-200 hover:bg-slate-300 px-2 py-1 rounded border border-slate-400"
               >
                 Close Chunks ✕
               </button>
@@ -253,7 +253,7 @@ export const DocumentsView: React.FC<DocumentsViewProps> = ({
                 {chunks.map((chunk) => (
                   <div
                     key={chunk.chunk_id}
-                    className="p-3 bg-white rounded border border-slate-300 text-xs space-y-1"
+                    className="p-3 bg-slate-100 rounded border border-slate-300 text-xs space-y-1"
                   >
                     <div className="flex items-center justify-between text-xs text-slate-600 font-mono">
                       <span className="font-bold text-slate-900">
