@@ -1,0 +1,6 @@
+{
+  "name": "MRPL Sovereign On-Premise AI Workbench",
+  "description": "Confidential industrial sovereign AI workbench with zero-egress architecture, local document processing, RAG, verifiable evidence tracking, and audit logging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
